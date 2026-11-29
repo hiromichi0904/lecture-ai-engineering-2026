@@ -80,6 +80,7 @@ def make_quiz(lecture: int) -> str:
     candidates = [entry for entry in load_glossary() if entry["lecture"] == lecture]
     if not candidates:
         return f"第{lecture}回の用語が用語集にありません。"
+        #raise ValueError(f"第{lecture}回の用語が用語集にありません。")
 
     entry = random.choice(candidates)
     return json.dumps(
